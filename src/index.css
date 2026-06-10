@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom global styles for the frosted glass theme scrollbars and inputs */
+@layer base {
+  body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+  }
+  
+  /* Make browser scrollbars dark and elegant with the frosted aesthetic */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Print-ready document configurations */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  /* Force light background and hide all headers/menus outside of report */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Isolate only the report contents */
+  #printable-report, #printable-report * {
+    visibility: visible !important;
+  }
+
+  #printable-report {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 24px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Hide print buttons and form controllers inside the report itself when printing */
+  .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Adjust page breaks nicely */
+  .print-page-break {
+    page-break-before: always;
+  }
+}
+
+/* Low stock custom pulse animation for warehouse table row warning highlight */
+@keyframes low-stock-pulse {
+  0%, 100% {
+    background-color: rgba(244, 63, 94, 0.08); /* subtle highlight to match bg-rose-500/10 */
+    transform: scale(1);
+  }
+  50% {
+    background-color: rgba(244, 63, 94, 0.22); /* stronger highlight for neon contrast */
+    transform: scale(1.02); /* periodic subtle scaling animation */
+  }
+}
+
+.animate-low-stock-pulse {
+  animation: low-stock-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Distinct hover transition and scale target for .bg-rose-500/10 rows */
+.bg-rose-500\/10 {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.bg-rose-500\/10:hover {
+  transform: scale(1.05) !important;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 10px 20px -5px rgba(244, 63, 94, 0.2), 0 4px 6px -2px rgba(244, 63, 94, 0.1) !important;
+  background-color: rgba(244, 63, 94, 0.18) !important;
+}
+
+/* Critical level soft pulsing animation for fuel indicators */
+@keyframes critical-fuel-pulse {
+  0%, 100% {
+    opacity: 0.75;
+    box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.2), 0 0 0px rgba(239, 68, 68, 0);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px rgba(239, 68, 68, 0.6);
+  }
+}
+
+.animate-critical-fuel-pulse {
+  animation: critical-fuel-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+

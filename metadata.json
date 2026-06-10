@@ -1,0 +1,6 @@
+{
+  "name": "Control de Flotilla y Almacén",
+  "description": "Sistema completo para el control de mantenimiento, reparaciones, almacén de repuestos y asignación de combustible por flotilla.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
